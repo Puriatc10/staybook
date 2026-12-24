@@ -101,11 +101,11 @@ For each area: purpose, reason for consideration, advantages, limitations, compa
 ### 4.7 Version control — Git + GitHub
 
 - **Purpose:** Source control, collaboration, issues, pull requests, reviews and milestones.
-- **Reason for consideration:** Required/suggested by the project brief and repository templates; supports teams, branch protection and standard workflows; the repository is being bootstrapped for GitHub.
+- **Reason for consideration:** Required/suggested by the project brief and repository templates; supports teams, branch protection and standard workflows; the repository is hosted on GitHub.
 - **Advantages:** Branch-based collaboration; PR review; issues/match; Actions integration; free for academic/private use; familiar.
-- **Potential limitations:** Requires discipline (short branches, no direct main pushes, reviews); teammates need GitHub accounts/permissions; Windows line-endings/credentials need care (`.gitattributes`, credential manager); no remote is configured yet.
+- **Potential limitations:** Requires discipline (short branches, no direct pushes to `main`, reviews); teammates need GitHub accounts/permissions; Windows line-endings/credentials need care (`.gitattributes`, credential manager); repository settings/labels are not verified by these docs.
 - **Compatibility:** Universal.
-- **Status:** **Proposed/practice** — Git repository to be initialized on `main`; GitHub remote/settings not yet created or configured. No commit/push has been made.
+- **Status:** **Proposed/practice** — Git repository initialized on `main` with an `origin` remote and an initial bootstrap commit; GitHub settings/labels/Project Board are not verified by these docs.
 
 ### 4.8 CI — GitHub Actions
 
@@ -170,7 +170,7 @@ If a starting point is needed for discussion (not a decision): **Django + Django
 | Database | PostgreSQL (alternatives allowed) | **Proposed** |
 | Frontend | React + TypeScript + Vite (alternatives allowed) | **Proposed** |
 | Containers | Docker + Compose | **Proposed** (empty placeholders only) |
-| Version control | Git + GitHub | **Proposed / repository bootstrap** (no remote yet) |
+| Version control | Git + GitHub | **Proposed / repository in use** (GitHub remote configured; settings not verified) |
 | CI | GitHub Actions | **Proposed** (disabled templates only) |
 | API style | REST / JSON | **Proposed** |
 | Accepted stack decisions | — | **None** |

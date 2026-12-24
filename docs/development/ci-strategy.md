@@ -1,6 +1,6 @@
 # CI Strategy and GitHub Settings — StayBook
 
-> **Status: FOUNDATION ONLY — no active CI and no repository settings applied.** The repository contains **no executed workflow**: only disabled templates (`*.yml.disabled`) and this strategy. All GitHub settings below are manual, unapplied and unverified.
+> **Status: FOUNDATION ONLY — no active CI; repository settings are manual and not verified by this document.** The repository contains **no executed workflow**: only disabled templates (`*.yml.disabled`) and this strategy. All GitHub settings below are manual; this documentation update does not change or verify them.
 > **Source:** Project brief (GitHub CI foundation to be improved by each team); Assignment §24 p. 24 (integrated, reproducible delivery). The assignment itself does not mandate CI; this is an engineering proposal.
 > **Related:** [Git workflow](git-workflow.md) · [Testing strategy](../testing/testing-strategy.md) · [Technology stack](../decisions/technology-stack.md) · [Local development setup](local-development-setup.md)
 
@@ -11,7 +11,7 @@
 | Active GitHub Actions workflows | **None** |
 | Disabled templates | `.github/workflows/backend-ci.yml.disabled`, `frontend-ci.yml.disabled`, `database-ci.yml.disabled` |
 | Workflow directory README | `.github/workflows/README.md` explains activation rules |
-| Repository remote/GitHub settings | Not configured; no remote; no protection rules applied |
+| Repository remote | `origin` configured on GitHub; GitHub settings, labels, Project Board and protection rules are not verified/applied by this documentation update |
 | Backend/frontend/database projects | Do not exist yet; pipelines cannot run meaningful builds/tests |
 | Secrets/environments | None |
 
@@ -125,16 +125,16 @@ Add only when backend and frontend can start together:
 - No deployment environment or production secrets are required for this academic project. If a hosted demo is added later, create a protected environment with manual approval and documented demo-only credentials.
 - Restrict Actions to selected actions if the team wants tighter supply-chain control; record the choice.
 
-## 7. GitHub repository settings — manual checklist (NOT APPLIED)
+## 7. GitHub repository settings — manual checklist (NOT VERIFIED BY THIS DOCUMENT)
 
-**No repository setting below has been applied or verified.** The project lead must do this manually with admin access to the GitHub repository once the remote exists, then record who did it and when.
+**No repository setting below has been applied or verified by this documentation update.** The project lead must configure/verify them manually with admin access to the GitHub repository, then record who did it and when. See [GitHub workflow](git-workflow.md) §9 for the collaboration-related settings (labels, Project Board, approvals, Squash Merge).
 
 | Setting / rule | Proposed target | Status |
 |---|---|---|
-| Create GitHub repository / add remote | Repo hosted under team/owner account; `main` pushed by authorized person | **Not done** |
+| GitHub repository & `origin` remote | Repository hosted on GitHub; `main` exists | **Present** (not changed by this update) |
 | Default branch | `main` | **Not applied** |
 | Branch protection on `main` | Require PR before merging; no direct pushes | **Not applied** |
-| Required approvals | ≥1 approval; cross-team review for schema/API/CI changes per workflow | **Not applied** |
+| Required approvals | At least 1 approval from another team member; multi-team changes reviewed by relevant team members | **Not applied** |
 | Dismiss stale approvals | On new commits | **Not applied** |
 | Require conversation resolution | Enabled | **Not applied** |
 | Require status checks | Enable and select backend/frontend/database checks **after workflows are active and green** | **Not applied** |
@@ -142,14 +142,14 @@ Add only when backend and frontend can start together:
 | Require linear history | Enabled | **Not applied** |
 | Disallow force pushes/deletions on `main` | Enabled | **Not applied** |
 | Restrict who can push to `main` | Project lead / nobody direct | **Not applied** |
-| Merge methods | Squash merge only (disable merge commit and rebase merge if desired) | **Not applied** |
+| Merge methods | Squash Merge only (disable merge commit and rebase merge) | **Not applied** |
 | Include administrators | Recommended | **Not applied** |
-| Labels | Create type/team/priority labels from [git workflow](git-workflow.md) §3 | **Not applied** |
+| Labels | Create the label set in [GitHub workflow](git-workflow.md) §5: `team:backend`, `team:frontend`, `team:database`, `team:cross-team`; `type:feature`, `type:bug`, `type:task`, `type:docs`, `type:research`; `priority:high`, `priority:medium`, `priority:low`; `blocked`, `needs-discussion` | **Not applied** |
 | Milestones | Create provisional `Sprint 1`…`Sprint 7` milestones | **Not applied** |
 | Actions enabled/permissions | Enabled once workflows are ready; least-privilege token permissions | **Not applied** |
 | Required checks update | After each team's first successful workflow run | **Not applied** |
 | Repository secrets | Only if needed; test-only; documented; never in repo | **Not applied** |
-| Project board | Create board with agreed columns; link issues/PRs | **Not applied** |
+| StayBook Project Board | Create the board with statuses `Backlog → Todo → In Progress → Review → Done` and fields Status, Team, Priority, Sprint; link Issues/PRs (see [GitHub workflow](git-workflow.md) §7) | **Not applied** |
 
 **Verification rule:** after applying, take a screenshot or record the settings page/API response in the relevant issue, and note the date. Do not state a setting is applied based only on intent or memory.
 

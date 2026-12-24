@@ -2,14 +2,16 @@ name: Bug report
 description: Report a defect or incorrect behaviour in StayBook.
 title: "fix(<scope>): <short summary>"
 labels:
-  - "type: bug"
+  - "type:bug"
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form for defects in existing behaviour. For new capabilities use **Feature request**; for engineering work that is not a user feature (schema, CI, Docker, docs, refactoring, tests) use **Technical task**.
+        Use this form for defects in existing behaviour. For new capabilities use **Feature request**; for engineering work that is not a user feature (schema, CI, Docker, docs, refactoring, tests, research) use **Technical task**.
 
-        Before submitting, check the `docs/requirements/requirements-traceability.md` and `docs/requirements/open-questions.md`. Do not include secrets, real personal data, or real credentials.
+        **Labels:** this template pre-applies `type:bug`. After creating the Issue, apply one Team label (`team:backend`, `team:frontend`, `team:database` or `team:cross-team`) and one Priority label (`priority:high`, `priority:medium` or `priority:low`). Status is tracked on the StayBook Project Board, not with labels.
+
+        Before submitting, check `docs/requirements/requirements-traceability.md` and `docs/requirements/open-questions.md`. Do not include secrets, real personal data or real credentials.
   - type: textarea
     id: description
     attributes:
@@ -59,12 +61,23 @@ body:
     id: team
     attributes:
       label: Relevant team
-      description: Which team owns the fix? Choose "shared / project lead" only if cross-team.
+      description: Which team owns the fix? Choose cross-team if the work affects multiple teams. Apply the matching team:* label after creation.
       options:
         - backend
         - frontend
         - database
-        - shared / project lead
+        - cross-team
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Task priority. Apply the matching priority:* label after creation.
+      options:
+        - high
+        - medium
+        - low
     validations:
       required: true
   - type: input
@@ -83,15 +96,3 @@ body:
       placeholder: "None / Blocked by #..."
     validations:
       required: false
-  - type: dropdown
-    id: severity
-    attributes:
-      label: Severity
-      description: How badly does this affect correctness or the demo?
-      options:
-        - medium
-        - low
-        - high
-        - critical
-    validations:
-      required: true

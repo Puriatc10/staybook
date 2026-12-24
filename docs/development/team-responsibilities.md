@@ -128,19 +128,19 @@
    - a Backend issue (contract/use-case/API/tests), depending on the DB issue where needed;
    - a Frontend issue (UI flow/API integration/tests), depending on the API contract;
    - a Docs/decision issue if rules or architecture change.
-3. **Write each issue with one deliverable and testable acceptance criteria**, linking its `FR`/`BR`/`OQ` IDs and dependencies (blocked-by links). Use the [issue templates](../../.github/ISSUE_TEMPLATE/).
+3. **Register every task as a GitHub Issue before implementation** with one deliverable, a clear title and description, testable acceptance criteria, links to its `FR`/`BR`/`OQ` IDs, dependencies and appropriate labels. Issues are the official source of truth for task definition and tracking; use the [issue templates](../../.github/ISSUE_TEMPLATE/).
 4. **Agree the contract before parallel work.** For a feature, Backend + Frontend agree the endpoint/fields/error codes (in the issue or contract doc); Database and Backend agree schema/constraints first.
-5. **Apply Definition of Ready** (see [definition-of-done.md](definition-of-done.md) §1); split any issue that cannot finish in one sprint.
-6. **Label by team and type** (`team: backend`, `team: frontend`, `team: database`, `team: shared`; `type: ...`). Do not assign people in the repository docs; assign on the board at planning.
+5. **Apply Definition of Ready** (see [definition-of-done.md](definition-of-done.md) §1) and move the Issue to **Todo** on the Project Board when ready; split any issue that cannot finish in one sprint.
+6. **Apply the required labels** — at least one Team label (`team:backend`, `team:frontend`, `team:database`, `team:cross-team`), one Type label (`type:feature`, `type:bug`, `type:task`, `type:docs`, `type:research`) and one Priority label (`priority:high`, `priority:medium`, `priority:low`); add `blocked` or `needs-discussion` when applicable. Status is tracked only on the StayBook Project Board, not with labels. Do not assign people in the repository docs; assign on the Project Board at planning.
 7. **Add tests and docs as acceptance criteria**, not separate afterthoughts.
 8. **Include the mandatory §24 scenario** in acceptance criteria where relevant (e.g. concurrent booking, duplicate refund, four cancellation windows).
 
 *Illustrative slice only (no implementation decision):* a "Booking" feature could be split into DB (booking schema, no-overlap/wallet constraints, concurrency tests), Backend (pricing/availability check + atomic booking use case + idempotency + API + tests), Frontend (booking summary/confirm screen + error states + tests), and Docs (contract + traceability update). Dependencies show DB → Backend contract → Frontend integration.
 
-## 6. Milestones and Kanban
+## 6. Milestones and Project Board
 
 - **Milestones:** one per sprint (`Sprint 1`…`Sprint 7`, provisional, OQ-01); description mirrors the roadmap objective/deliverables; no calendar dates until confirmed; close when issues Done and increment verified.
-- **Board:** `Backlog → Ready → In Progress → Review → Testing → Done` with the entry/exit rules in [git-workflow.md](git-workflow.md) §8.
+- **Board:** StayBook Project Board statuses `Backlog → Todo → In Progress → Review → Done`, with Project fields Status, Team, Priority and Sprint; see the status/field rules in [git-workflow.md](git-workflow.md) §7.
 - **Planning:** At sprint start, select issues meeting DoR; confirm owners, dependencies and acceptance criteria. At sprint end, demo/review the increment, record carry-over and lessons; update roadmap if needed.
 - **Tracking:** every member updates their issue status and blockers; the project lead checks board hygiene weekly (or per one-week sprint). Team-level WIP limits are agreed by each team (~2 active issues per member guide).
 

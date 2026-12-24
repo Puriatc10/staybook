@@ -1,15 +1,17 @@
 name: Technical task
-description: Engineering work such as database design, CI, Docker, docs, refactoring, testing or tooling.
+description: Engineering work such as database design, CI, Docker, docs, research, refactoring, testing or tooling.
 title: "chore(<scope>): <summary>"
 labels:
-  - "type: technical-task"
+  - "type:task"
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form for work that supports delivery without adding a user-facing feature. Examples: database schema/migration, constraints, transaction tests, API contract, CI workflow activation, Docker setup, documentation, refactoring, test harness.
+        Use this form for work that supports delivery without adding a user-facing feature. Examples: database schema/migration, constraints, transaction tests, API contract, CI workflow activation, Docker setup, documentation, research, refactoring, test harness.
 
-        Check the `docs/requirements/requirements-traceability.md` and `docs/requirements/open-questions.md` first. Do not include secrets, real personal data or unapproved design decisions.
+        **Labels:** this template pre-applies `type:task`. For documentation-only work change it to `type:docs`; for research/investigation work change it to `type:research`. After creating the Issue, apply one Team label (`team:backend`, `team:frontend`, `team:database` or `team:cross-team`) and one Priority label (`priority:high`, `priority:medium` or `priority:low`). Status is tracked on the StayBook Project Board, not with labels.
+
+        Check `docs/requirements/requirements-traceability.md` and `docs/requirements/open-questions.md` first. Do not include secrets, real personal data or unapproved design decisions.
   - type: textarea
     id: description
     attributes:
@@ -43,12 +45,23 @@ body:
     id: team
     attributes:
       label: Relevant team
-      description: Main owning team. Use "shared / project lead" for cross-team infrastructure or coordination tasks.
+      description: Main owning team. Choose cross-team for work affecting multiple teams, shared documentation or coordination. Apply the matching team:* label after creation.
       options:
         - backend
         - frontend
         - database
-        - shared / project lead
+        - cross-team
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Task priority. Apply the matching priority:* label after creation.
+      options:
+        - high
+        - medium
+        - low
     validations:
       required: true
   - type: input
@@ -76,6 +89,7 @@ body:
         - ci
         - docker / devops
         - documentation
+        - research
         - testing
         - refactoring
         - repository / workflow
