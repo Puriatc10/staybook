@@ -1,0 +1,84 @@
+name: Technical task
+description: Engineering work such as database design, CI, Docker, docs, refactoring, testing or tooling.
+title: "chore(<scope>): <summary>"
+labels:
+  - "type: technical-task"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for work that supports delivery without adding a user-facing feature. Examples: database schema/migration, constraints, transaction tests, API contract, CI workflow activation, Docker setup, documentation, refactoring, test harness.
+
+        Check the `docs/requirements/requirements-traceability.md` and `docs/requirements/open-questions.md` first. Do not include secrets, real personal data or unapproved design decisions.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What needs to be done and what outcome is expected?
+      placeholder: "Example: Add database constraints enforcing no overlapping valid reservations."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why now? Which team/area is affected? Link to related requirements, architecture/DB docs, prior issues or decisions.
+      placeholder: "Relates to BR-08 / FR-19 / section ..."
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Scope and acceptance criteria
+      description: What is in scope, what is explicitly out of scope, and the concrete testable conditions for completion (evidence expected, migration/test/doc requirements).
+      placeholder: |
+        In scope: ...
+        Out of scope: ...
+        Acceptance:
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: team
+    attributes:
+      label: Relevant team
+      description: Main owning team. Use "shared / project lead" for cross-team infrastructure or coordination tasks.
+      options:
+        - backend
+        - frontend
+        - database
+        - shared / project lead
+    validations:
+      required: true
+  - type: input
+    id: related_requirements
+    attributes:
+      label: Related requirements
+      description: FR / BR / OQ / NFR IDs or related issues.
+      placeholder: "BR-xx, FR-xx, OQ-xx, NFR-xx"
+    validations:
+      required: false
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Blocking issues, technical decisions, stack choices, schema/API contracts or environment needs.
+      placeholder: "Blocked by #... / requires decision on ..."
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: Task category
+      options:
+        - database
+        - ci
+        - docker / devops
+        - documentation
+        - testing
+        - refactoring
+        - repository / workflow
+        - other
+    validations:
+      required: true

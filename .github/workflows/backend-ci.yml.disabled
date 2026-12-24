@@ -1,0 +1,78 @@
+# TEMPLATE ONLY — INACTIVE, NOT EXECUTED BY GITHUB ACTIONS.
+# The ".disabled" extension keeps this file out of GitHub's workflow loader.
+# Owner: Backend team (3 members).
+#
+# BEFORE ACTIVATING:
+#   1. Accept the backend stack decision and scaffold backend/.
+#   2. Replace every TODO with verified commands for the chosen stack.
+#   3. Uncomment/adjust the pull_request path filters below.
+#   4. Pin runtime and database versions (same as local/CI documentation).
+#   5. Use an ephemeral test database only; no shared/persistent DB; no real secrets.
+#   6. Rename to backend-ci.yml in a reviewed PR and update docs/development/ci-strategy.md.
+#
+# References:
+#   docs/development/ci-strategy.md
+#   docs/testing/testing-strategy.md
+#   docs/decisions/technology-stack.md
+
+name: Backend CI (template)
+
+on:
+  workflow_dispatch:
+  # TODO Backend team: uncomment and adjust when the backend project exists.
+  # pull_request:
+  #   paths:
+  #     - "backend/**"
+  #     - ".github/workflows/backend-ci.yml"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "backend/**"
+  #     - ".github/workflows/backend-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  backend-quality:
+    name: Backend quality (template — fill TODOs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # TODO Backend team: set up the chosen runtime at a pinned version.
+      # Examples (choose one, do not keep both):
+      #   - uses: actions/setup-python@v5
+      #     with:
+      #       python-version: "<pinned version>"
+      #   - uses: actions/setup-dotnet@v4
+      #     with:
+      #       dotnet-version: "<pinned version>"
+
+      # TODO Backend team: restore dependencies from the committed lockfile and cache.
+
+      # TODO Backend team: lint / format check / static analysis / type checking.
+
+      # TODO Backend team: build the backend.
+
+      # TODO Backend team: run unit tests.
+
+      # TODO Backend team: add an ephemeral test database service (only if needed)
+      # for integration tests, apply migrations + seed from database/, then run
+      # integration tests. Never point at a shared/persistent database.
+      #   services:
+      #     db:
+      #       image: "<database image>:<pinned version>"
+      #       env:
+      #         ... test-only credentials ...
+      #       ports: ["5432:5432"]
+      #       options: >-
+      #         --health-cmd "<health command>"
+      #         --health-interval 5s --health-timeout 5s --health-retries 10
+
+      # TODO Backend team: API contract check (when a contract exists).
+
+      - name: Placeholder (inactive template)
+        run: echo "Backend CI template — inactive. Fill the TODOs and rename to backend-ci.yml before enabling."

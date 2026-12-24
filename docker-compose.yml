@@ -1,0 +1,16 @@
+# Placeholder compose file — DELIBERATELY NON-EXECUTABLE.
+#
+# No services, networks, volumes, images, ports or environment variables are
+# defined during the repository bootstrap phase. There is no running
+# application or database schema yet, so there is nothing to orchestrate.
+#
+# Future ownership: shared by the Backend, Frontend and Database teams,
+# coordinated by the project lead. The final service layout will be designed
+# after the stack decisions and the first database schema are accepted.
+#
+# Do not run `docker compose up` against this file.
+#
+# References:
+#   docs/development/ci-strategy.md
+#   docs/development/local-development-setup.md
+#   docs/decisions/technology-stack.md

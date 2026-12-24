@@ -1,0 +1,27 @@
+# Line-ending normalisation and binary handling.
+# Text files are normalised to LF in the repository; Windows checkouts may
+# convert where appropriate. Binary assets are never diffed as text.
+* text=auto eol=lf
+
+*.sh      text eol=lf
+*.bat     text crlf
+*.cmd     text crlf
+*.ps1     text eol=lf
+
+*.md      text eol=lf
+*.sql     text eol=lf
+*.yml     text eol=lf
+*.yaml    text eol=lf
+
+*.png     binary
+*.jpg     binary
+*.jpeg    binary
+*.gif     binary
+*.webp    binary
+*.ico     binary
+*.pdf     binary
+
+# Keep generated diffs readable for reviewers
+*.lock    text eol=lf
+pnpm-lock.yaml text eol=lf
+package-lock.json text eol=lf

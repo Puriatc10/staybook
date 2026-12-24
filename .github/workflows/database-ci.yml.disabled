@@ -1,0 +1,83 @@
+# TEMPLATE ONLY — INACTIVE, NOT EXECUTED BY GITHUB ACTIONS.
+# The ".disabled" extension keeps this file out of GitHub's workflow loader.
+# Owner: Database team (2 members).
+#
+# BEFORE ACTIVATING:
+#   1. Accept the database engine/tooling decisions and add migrations/seed/tests.
+#   2. Replace every TODO with verified commands for the chosen stack/tooling.
+#   3. Uncomment/adjust the pull_request path filters below.
+#   4. Pin the database image version; start from an EMPTY ephemeral database.
+#   5. Use test-only credentials; never connect to a shared/persistent database.
+#   6. Rename to database-ci.yml in a reviewed PR and update docs/development/ci-strategy.md.
+#
+# References:
+#   docs/development/ci-strategy.md
+#   docs/database/database-design-approach.md
+#   docs/database/transaction-and-concurrency.md
+#   docs/testing/testing-strategy.md
+
+name: Database CI (template)
+
+on:
+  workflow_dispatch:
+  # TODO Database team: uncomment and adjust when database scripts exist.
+  # pull_request:
+  #   paths:
+  #     - "database/**"
+  #     - ".github/workflows/database-ci.yml"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "database/**"
+  #     - ".github/workflows/database-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  database-quality:
+    name: Database quality (template — fill TODOs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+
+    # TODO Database team: add a pinned database service container (only the chosen engine).
+    # services:
+    #   db:
+    #     image: "<database image>:<pinned version>"
+    #     env:
+    #       ... test-only credentials ...
+    #     ports:
+    #       - "5432:5432"
+    #     options: >-
+    #       --health-cmd "<health command>"
+    #       --health-interval 5s
+    #       --health-timeout 5s
+    #       --health-retries 10
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # TODO Database team: install the client/tooling needed to apply migrations and run tests.
+
+      # TODO Database team: wait for the database to be ready (health check / connection retry).
+
+      # TODO Database team: apply the complete migration chain from an EMPTY database.
+      # Fail on the first error.
+
+      # TODO Database team: run the seed and verify determinism/idempotency where required.
+
+      # TODO Database team: run constraint/data-integrity tests (invalid writes must be rejected).
+
+      # TODO Database team: run transaction, concurrency and idempotency tests using
+      # separate real connections (double booking, wallet races, duplicate requests,
+      # cancellation/refund once-only, escrow release rerun, discount usage limits).
+
+      # TODO Database team: run privilege/access-control tests (least privilege,
+      # history protected from update/delete by application/guest/host roles).
+
+      # TODO Database team: run report queries on the seed and capture EXPLAIN/ANALYZE
+      # evidence for key queries. Start advisory; promote selected checks when stable.
+
+      - name: Placeholder (inactive template)
+        run: echo "Database CI template — inactive. Fill the TODOs and rename to database-ci.yml before enabling."

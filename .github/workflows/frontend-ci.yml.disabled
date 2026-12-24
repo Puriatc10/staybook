@@ -1,0 +1,65 @@
+# TEMPLATE ONLY — INACTIVE, NOT EXECUTED BY GITHUB ACTIONS.
+# The ".disabled" extension keeps this file out of GitHub's workflow loader.
+# Owner: Frontend team (2 members).
+#
+# BEFORE ACTIVATING:
+#   1. Accept the frontend stack decision and scaffold frontend/.
+#   2. Replace every TODO with verified commands for the chosen stack.
+#   3. Uncomment/adjust the pull_request path filters below.
+#   4. Pin the Node/runtime version and use the committed lockfile.
+#   5. Build with a CI placeholder API base URL; no localhost dependency, no secrets.
+#   6. Rename to frontend-ci.yml in a reviewed PR and update docs/development/ci-strategy.md.
+#
+# References:
+#   docs/development/ci-strategy.md
+#   docs/testing/testing-strategy.md
+#   docs/decisions/technology-stack.md
+
+name: Frontend CI (template)
+
+on:
+  workflow_dispatch:
+  # TODO Frontend team: uncomment and adjust when the frontend project exists.
+  # pull_request:
+  #   paths:
+  #     - "frontend/**"
+  #     - ".github/workflows/frontend-ci.yml"
+  # push:
+  #   branches: [main]
+  #   paths:
+  #     - "frontend/**"
+  #     - ".github/workflows/frontend-ci.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  frontend-quality:
+    name: Frontend quality (template — fill TODOs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # TODO Frontend team: set up Node at a pinned LTS version.
+      #   - uses: actions/setup-node@v4
+      #     with:
+      #       node-version: "<pinned version>"
+      #       cache: "<npm|pnpm|yarn>"   # only if the lockfile exists
+
+      # TODO Frontend team: install dependencies from the committed lockfile
+      # (equivalent of npm ci / pnpm install --frozen-lockfile / yarn --frozen-lockfile).
+
+      # TODO Frontend team: lint / format check.
+
+      # TODO Frontend team: type checking (TypeScript or chosen tooling).
+
+      # TODO Frontend team: unit / component tests (headless-friendly runner).
+
+      # TODO Frontend team: production build using a CI placeholder API base URL.
+
+      # TODO Frontend team (optional): upload build artifacts / test reports with short retention.
+
+      - name: Placeholder (inactive template)
+        run: echo "Frontend CI template — inactive. Fill the TODOs and rename to frontend-ci.yml before enabling."

@@ -1,0 +1,83 @@
+name: Feature request
+description: Propose a user-facing capability for StayBook.
+title: "feat(<scope>): <summary>"
+labels:
+  - "type: feature"
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Use this form for functional capabilities. Check whether the behaviour already exists in the `docs/requirements/functional-requirements.md` — if it does, link the IDs instead of redefining it. If the feature is optional/bonus, say so. Do not include secrets or real personal data.
+  - type: textarea
+    id: description
+    attributes:
+      label: Description
+      description: What should the system do? Describe the outcome, not the implementation.
+      placeholder: "Example: Hosts can export a simple income summary for a chosen month."
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: Context
+      description: Why is this needed? Which role/panel is affected? Which requirement/rule or gap does it address? Link related decisions or issues.
+      placeholder: "Guest/host/admin need ... · Relates to FR-xx / OQ-xx ..."
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Proposed behaviour and scope
+      description: Key rules, states, inputs/outputs and edge cases; explicitly note out-of-scope items. If it is an optional/bonus feature, say whether it should wait until mandatory scope is complete.
+      placeholder: "In scope: ... · Out of scope: ..."
+    validations:
+      required: false
+  - type: textarea
+    id: acceptance_criteria
+    attributes:
+      label: Acceptance criteria
+      description: Testable conditions that define when the feature is done (include error and permission cases).
+      placeholder: |
+        - [ ] ...
+        - [ ] ...
+    validations:
+      required: true
+  - type: dropdown
+    id: team
+    attributes:
+      label: Relevant team
+      description: Main owning team; cross-team work should still list all affected teams in the description.
+      options:
+        - backend
+        - frontend
+        - database
+        - shared / project lead
+    validations:
+      required: true
+  - type: input
+    id: related_requirements
+    attributes:
+      label: Related requirements
+      description: FR / BR / OQ IDs or related issues.
+      placeholder: "FR-xx, BR-xx, OQ-xx"
+    validations:
+      required: true
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Required schema, API contract, decisions or other issues.
+      placeholder: "Depends on #... / decision on OQ-xx"
+    validations:
+      required: false
+  - type: dropdown
+    id: optional
+    attributes:
+      label: Is this an optional / bonus feature?
+      description: Optional features must not delay mandatory scope (see open question OQ-18).
+      options:
+        - "No — mandatory scope"
+        - "Yes — optional / bonus"
+        - "Unsure — needs triage"
+    validations:
+      required: true
