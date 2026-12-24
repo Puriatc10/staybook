@@ -23,8 +23,8 @@
 | Dockerfiles and `docker-compose.yml` | Comment-only placeholders; not runnable |
 | GitHub Actions | **No active workflow**; disabled templates + strategy only |
 | Tech stack / architecture | Proposed for discussion; **not selected** |
-| Git repository | Initialized on `main`; **no commits, no remote, no push** |
-| GitHub repository settings | **Not configured**; checklist in `docs/development/ci-strategy.md` |
+| Git repository | Initialized on `main` with `origin` remote; initial bootstrap commit present |
+| GitHub repository settings, labels & Project Board | **Not verified/applied by documentation**; checklists in [GitHub workflow](docs/development/git-workflow.md) and [CI strategy](docs/development/ci-strategy.md) |
 
 ## Repository layout
 
@@ -74,7 +74,7 @@ staybook/
 | [docs/database/database-team-guidelines.md](docs/database/database-team-guidelines.md) | Ownership, conventions, change workflow and DB review checklist |
 | [docs/api/api-guidelines.md](docs/api/api-guidelines.md) | REST, validation, errors, pagination, auth and versioning conventions |
 | [docs/decisions/technology-stack.md](docs/decisions/technology-stack.md) | Candidate stacks and trade-offs; all statuses `Proposed` |
-| [docs/development/git-workflow.md](docs/development/git-workflow.md) | Branches, commits, PRs, reviews, issues, milestones and Kanban |
+| [docs/development/git-workflow.md](docs/development/git-workflow.md) | GitHub collaboration conventions: issues, branch naming, commits, labels, PRs, reviews and the StayBook Project Board |
 | [docs/development/development-guidelines.md](docs/development/development-guidelines.md) | Cross-team engineering rules and contract-first practices |
 | [docs/development/definition-of-done.md](docs/development/definition-of-done.md) | Definition of Ready and Definition of Done |
 | [docs/development/team-responsibilities.md](docs/development/team-responsibilities.md) | Team ownership, dependencies and project management (no individual names) |
@@ -96,14 +96,15 @@ No individual names are assigned in the documentation; see [team responsibilitie
 
 ## How to contribute (from the implementation phase onward)
 
-1. Read the assignment and the relevant requirement/rule IDs before opening an issue.
-2. Every change starts as an issue using the provided template; link `FR`/`BR`/`OQ` IDs.
-3. Create a short-lived branch: `feature/BE-001-...`, `feature/FE-001-...`, `feature/DB-001-...`, `bugfix/...`, `docs/...`.
-4. Open a pull request against `main`; complete the PR template; request review from your team and from another team when the API or schema contract changes.
-5. Do not push directly to `main`. Do not commit secrets or environment files.
-6. Update the docs when behaviour, schema, API or decisions change.
+1. Read the assignment and the relevant requirement/rule IDs before starting.
+2. Register every task as a GitHub Issue before implementation, using the provided template. Include a clear title, description, acceptance criteria, links to `FR`/`BR`/`OQ` IDs, and at least one `team:*`, one `type:*` and one `priority:*` label. Issues are the official source of truth for task definition and tracking.
+3. Create a branch from `main` using `<type>/<team>/<issue-number>-<short-description>` — for example `feature/backend/12-user-auth`, `feature/frontend/15-search-page`, `feature/database/18-booking-schema`, `fix/backend/21-date-validation` or `docs/cross-team/25-api-guidelines`. Types: `feature`, `fix`, `docs`; teams: `backend`, `frontend`, `database`, `cross-team`.
+4. Commit using Conventional Commits with an optional scope (for example `feat(backend): add user registration`), push the branch, and open a pull request targeting `main`. Complete the PR template and link the Issue (`Closes #…` / `Refs #…`).
+5. Obtain at least one approval from another team member, resolve all review conversations, and merge using **Squash Merge**. Do not approve your own PR; changes affecting multiple teams should be reviewed by relevant team members.
+6. Do not push directly to `main`. Do not commit secrets or environment files.
+7. Update the docs when behaviour, schema, API or decisions change. Track status on the StayBook Project Board (`Backlog → Todo → In Progress → Review → Done`); status is not represented by labels.
 
-Full conventions: [git workflow](docs/development/git-workflow.md) · [development guidelines](docs/development/development-guidelines.md).
+Full GitHub collaboration conventions: [GitHub collaboration and Git workflow](docs/development/git-workflow.md) · [development guidelines](docs/development/development-guidelines.md).
 
 ## Ground rules
 
@@ -118,5 +119,5 @@ Full conventions: [git workflow](docs/development/git-workflow.md) · [developme
 1. Project lead reads and triages [open questions](docs/requirements/open-questions.md); resolve `OQ-01` (sprint count) with the instructor.
 2. Each team reviews the [technology stack proposals](docs/decisions/technology-stack.md) and records its own decision.
 3. Review and approve the [architecture proposal](docs/architecture/architecture-overview.md) and the [conceptual domain model](docs/architecture/conceptual-domain-model.md).
-4. Configure GitHub branch protection and repository settings manually (checklist in [ci strategy](docs/development/ci-strategy.md)).
+4. Configure GitHub branch protection, labels, the StayBook Project Board and repository settings manually (checklists in [GitHub workflow](docs/development/git-workflow.md) and [CI strategy](docs/development/ci-strategy.md)); nothing is applied by these docs.
 5. Only then start Sprint 1 from the [roadmap](docs/planning/roadmap.md).

@@ -9,7 +9,7 @@ Refs #
 
 ## Scope / team
 
-- Owning team: <!-- backend / frontend / database / shared -->
+- Owning team: <!-- backend / frontend / database / cross-team -->
 - [ ] Backend change
 - [ ] Frontend change
 - [ ] Database schema / migration / constraint / index / routine change
@@ -56,7 +56,8 @@ Notes:
 
 - [ ] Linked issue and `FR`/`BR`/`OQ` references are present and the change stays in scope.
 - [ ] Acceptance criteria are met and evidence is attached.
-- [ ] Author did not self-approve; required same-team and cross-team reviewers are assigned.
+- [ ] Linked Issue has at least one Team label, one Type label and one Priority label; its Status is tracked on the StayBook Project Board (not via labels).
+- [ ] Author did not self-approve; at least one approval from another team member is present; relevant team members reviewed multi-team changes.
 - [ ] Business rules are enforced in the database where required — not only in application code.
 - [ ] Sensitive operations are transactional and idempotent; concurrency cases considered.
 - [ ] Authorization/ownership checks are present (guest/host/admin); no sensitive data leaked.
@@ -67,5 +68,6 @@ Notes:
 - [ ] No secrets, real credentials, personal data or generated build artifacts committed.
 - [ ] Performance/query-impact considered for queries and list endpoints.
 - [ ] Other affected teams have been notified of schema/API/contract changes.
+- [ ] All review conversations are resolved and the PR is ready for **Squash Merge**.
 
 <!-- Review comments: prefix blocking / suggestion / nit. Do not merge with unresolved blocking comments. -->

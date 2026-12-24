@@ -2,12 +2,14 @@ name: Feature request
 description: Propose a user-facing capability for StayBook.
 title: "feat(<scope>): <summary>"
 labels:
-  - "type: feature"
+  - "type:feature"
 body:
   - type: markdown
     attributes:
       value: |
-        Use this form for functional capabilities. Check whether the behaviour already exists in the `docs/requirements/functional-requirements.md` — if it does, link the IDs instead of redefining it. If the feature is optional/bonus, say so. Do not include secrets or real personal data.
+        Use this form for functional capabilities. Check whether the behaviour already exists in `docs/requirements/functional-requirements.md` — if it does, link the IDs instead of redefining it. If the feature is optional/bonus, say so. Do not include secrets or real personal data.
+
+        **Labels:** this template pre-applies `type:feature`. After creating the Issue, apply one Team label (`team:backend`, `team:frontend`, `team:database` or `team:cross-team`) and one Priority label (`priority:high`, `priority:medium` or `priority:low`). Status is tracked on the StayBook Project Board, not with labels.
   - type: textarea
     id: description
     attributes:
@@ -46,12 +48,23 @@ body:
     id: team
     attributes:
       label: Relevant team
-      description: Main owning team; cross-team work should still list all affected teams in the description.
+      description: Main owning team; choose cross-team if the work affects multiple teams. Apply the matching team:* label after creation.
       options:
         - backend
         - frontend
         - database
-        - shared / project lead
+        - cross-team
+    validations:
+      required: true
+  - type: dropdown
+    id: priority
+    attributes:
+      label: Priority
+      description: Task priority. Apply the matching priority:* label after creation.
+      options:
+        - high
+        - medium
+        - low
     validations:
       required: true
   - type: input

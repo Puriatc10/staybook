@@ -6,9 +6,9 @@
 
 ## 1. Team ground rules
 
-1. **Read the assignment and the relevant requirement/rule IDs before implementing anything.** Every issue names its `FR`/`BR`/`OQ` links.
+1. **Every task starts as a GitHub Issue.** Register it before implementation with a clear title, description, acceptance criteria and appropriate labels; Issues are the official source of truth for task definition and tracking. Every Issue names its `FR`/`BR`/`OQ` links, and you should read the relevant requirements/rules before implementing.
 2. **Do not silently resolve ambiguity.** Open questions go in [open-questions.md](../requirements/open-questions.md); design choices go in `docs/decisions/`. A missing answer is not permission to invent behavior.
-3. **No direct commits to `main`.** Work via short-lived branches and reviewed PRs ([git workflow](git-workflow.md)).
+3. **No direct commits or pushes to `main`.** Create branches from `main` using the branch naming convention and integrate changes via reviewed PRs using **Squash Merge** ([GitHub workflow](git-workflow.md)).
 4. **No secrets in the repository.** No real credentials, tokens, private keys, `.env` files, production connection strings or real personal data. Use environment variables and test-only values.
 5. **Do not break other teams' contracts.** Schema and API changes are reviewed by the affected owners before merge.
 6. **Tests and documentation are part of the change**, not a later phase. See [Definition of Done](definition-of-done.md) and [testing strategy](../testing/testing-strategy.md).

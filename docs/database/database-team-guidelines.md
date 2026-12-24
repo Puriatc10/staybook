@@ -63,13 +63,13 @@ These are starting proposals, not enforced standards yet. Confirm/amend them, wr
 
 ## 4. Change workflow
 
-1. **Issue** — every DB change starts as an issue (`technical_task.yml` or linked to a feature issue) with scope, acceptance criteria and `FR`/`BR` references.
+1. **Issue** — register every task as a GitHub Issue before implementation (`technical_task.yml` or a linked feature issue) with scope, acceptance criteria, appropriate labels and `FR`/`BR` references.
 2. **Design note / ERD update** — for non-trivial changes, describe relations, constraints, indexes, transactions and migration plan in the issue or a short design paragraph; resolve affected OQs.
 3. **Review** — at least one Database teammate reviews the design; Backend reviews when data access/API shape is affected; Frontend is informed of field/enum changes.
-4. **Branch** — `feature/DB-xxx-short-description`, `bugfix/DB-xxx-...`, `docs/...` (see [git workflow](../development/git-workflow.md)).
+4. **Branch** — create from `main` using `feature/database/<issue-number>-<short-description>`, `fix/database/<issue-number>-<short-description>` or `docs/database/<issue-number>-<short-description>` (see [GitHub workflow](../development/git-workflow.md) §3).
 5. **Migration + seed + tests + docs** — migration files, seed updates, DB tests, data dictionary updates in the same PR where practical.
 6. **Verification evidence** — recreate from migrations on an empty database; run DB test suite; include plan evidence for new indexes; confirm rollback/forward-fix plan.
-7. **PR and merge** — complete the PR template, request review, merge after approval and green checks (once CI is active). No direct merges to `main`.
+7. **PR and merge** — open a PR targeting `main`, complete the PR template, link the Issue, obtain at least one approval from another team member, resolve all review conversations, and merge using **Squash Merge** (with required checks green once CI is active). No direct pushes to `main`.
 8. **Notify** — tell Backend/Frontend in the PR/issue about changes to tables, enums, views, procedures or constraints.
 
 ## 5. Migration rules

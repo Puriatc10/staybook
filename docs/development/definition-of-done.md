@@ -6,9 +6,10 @@
 
 ## 1. Definition of Ready (DoR)
 
-An issue may move from **Backlog** to **Ready** and be pulled into a sprint only when:
+An issue may move from **Backlog** to **Todo** and be pulled into a sprint only when:
 
 - [ ] The issue uses the correct template and has a clear title and description.
+- [ ] Appropriate labels are applied: at least one Team label, one Type label and one Priority label (plus `blocked` or `needs-discussion` when applicable).
 - [ ] Context and scope are stated; explicitly out-of-scope items are noted.
 - [ ] Acceptance criteria are specific, testable and unambiguous.
 - [ ] Relevant team and reviewer are known.
@@ -26,7 +27,7 @@ If an issue is pulled before DoR is met, stop and refine it first; do not guess 
 An issue is **Done** only when all applicable boxes are true:
 
 - [ ] Every acceptance criterion is demonstrably met (with evidence in the PR/issue).
-- [ ] Code changes (if any) are merged through a reviewed PR to `main`; author did not self-approve; required cross-team review obtained.
+- [ ] Code changes (if any) are merged through a GitHub PR to `main` using **Squash Merge**, after at least one approval from another team member; the author did not self-approve; all review conversations are resolved; relevant team members reviewed multi-team changes.
 - [ ] No unrelated changes; diff is understandable; conventions in [development-guidelines.md](development-guidelines.md) followed.
 - [ ] Tests exist and pass for the new/changed behaviour, including negative cases; regression test added for bug fixes.
 - [ ] Required CI checks are green once CI is active; before that, local/run evidence is attached.
